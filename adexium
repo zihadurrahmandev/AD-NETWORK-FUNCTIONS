@@ -1,0 +1,25 @@
+  const adexiumAds = new AdexiumWidget({
+        wid: '{{ $settings->monetag_id }}',
+        adFormat: 'interstitial'
+    });
+  
+     adexiumAds.requestAd('interstitial');
+     
+     adexiumAds.on('adRedirected', () => {
+        handleAdReward(currentUserId); 
+    });
+    
+    adexiumAds.on('adClosed', () => {
+        handleAdReward(currentUserId); 
+    });
+
+     
+    // subscribe on ad received event
+    adexiumAds.on('adReceived', (ad) => {
+        adexiumAds.displayAd(ad); // displaying ad
+    });
+
+    adexiumAds.on('noAdFound', () => {
+        showAlert(`Error showing ad`, 'danger');
+        console.error('Error showing Adexium');
+    });
